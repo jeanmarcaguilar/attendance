@@ -63,7 +63,7 @@ class ScannerController extends Controller
                 'employee_no' => $employee->employee_no,
                 'department' => $employee->department?->name,
                 'position' => $employee->position?->title,
-                'photo' => $employee->photo_path ? asset('storage/'.$employee->photo_path) : null,
+                'photo' => $employee->photo_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($employee->photo_path) : null,
             ],
             'time' => now()->format('h:i:s A'),
             'status' => $record->status,

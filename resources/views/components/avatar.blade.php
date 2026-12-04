@@ -5,7 +5,7 @@
     $photo = $user?->avatar_path ?: $employee?->photo_path;
     // ?v= makes the browser load the new picture right after it is changed
     $version = $user?->updated_at?->timestamp ?? $employee?->updated_at?->timestamp ?? time();
-    $photoUrl = $photo ? asset('storage/'.$photo).'?v='.$version : null;
+    $photoUrl = $photo ? \Illuminate\Support\Facades\Storage::disk('public')->url($photo).'?v='.$version : null;
 
     $first = $employee?->first_name;
     $last = $employee?->last_name;
